@@ -1,0 +1,42 @@
+# Environment files and local secrets (never commit real credentials)
+.env
+*.env
+!.env.example
+.env.*.local
+
+# Build output and dependency caches
+**/target/
+**/build/
+**/dist/
+**/node_modules/
+**/.vite/
+**/.parcel-cache/
+**/.cache/
+*.class
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+*~
+.DS_Store
+Thumbs.db
+
+# IDE and editor metadata
+.idea/
+**/.idea/
+**/.vscode/
+!**/.vscode/extensions.json
+*.iml
+.project
+.classpath
+.factorypath
+.settings/
+
+# Local data, uploads, and generated archives
+bookworm_data/
+**/uploads/
+*.zip
+*.rar
