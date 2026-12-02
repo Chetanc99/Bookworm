@@ -1,0 +1,13 @@
+# Local development defaults - active unless SPRING_PROFILES_ACTIVE=prod is set.
+spring:
+  jpa:
+    hibernate:
+      # 'update' locally so new development tables/columns are created
+      # automatically without a migration. See application-prod.yml for why
+      # this is not safe in production.
+      ddl-auto: update
+    show-sql: true
+
+logging:
+  level:
+    com.bookworm.backend: DEBUG

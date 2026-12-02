@@ -1,0 +1,116 @@
+spring:
+  # dev is the default so `mvn spring-boot:run` with no env vars still works
+  profiles:
+    active: dev
+
+  application:
+    name: bookworm-backend
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/bookworm_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+
+  web:
+    error:
+      include-message: never
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope: openid,email,profile
+
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+bookworm:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: 86400000
+
+  expiry-cleanup:
+    fixed-delay-ms: 900000
+
+  upload:
+    dir: uploads
+
+  password-reset:
+    expiration-minutes: 30
+
+  mail:
+    enabled: true
+    from: ${MAIL_FROM:no-reply@bookworm.local}
+
+  notification-service:
+    # Opt in only when the notification service is running and reachable.
+    enabled: ${BOOKWORM_NOTIFICATION_SERVICE_ENABLED:false}
+    base-url: ${BOOKWORM_NOTIFICATION_BASE_URL:http://localhost:8082}
+
+  frontend:
+    reset-password-url: http://localhost:5173/reset-password
+    verify-email-url: http://localhost:5173/verify-email
+    oauth2-callback-url: http://localhost:5173/oauth2/callback
+
+  email-verification:
+    expiration-minutes: 1440
+
+  rate-limit:
+    login-max-per-minute: 100
+    default-max-per-minute: 500
+
+  otp:
+    enabled: false
+    expiration-minutes: 5
+
+razorpay:
+  key-id: ${RAZORPAY_KEY_ID:}
+  key-secret: ${RAZORPAY_KEY_SECRET:}
+  webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+  currency: ${RAZORPAY_CURRENCY:INR}
+  api-base-url: ${RAZORPAY_API_BASE_URL:https://api.razorpay.com/v1}
+  request-timeout: ${RAZORPAY_REQUEST_TIMEOUT:10s}
+  order-ttl: ${RAZORPAY_ORDER_TTL:15m}
