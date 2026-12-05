@@ -1,0 +1,14 @@
+target/
+uploads/
+.env
+*.env
+!.env.example
+*.iml
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.git/
+*.md

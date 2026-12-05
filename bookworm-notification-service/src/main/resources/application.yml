@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: bookworm-notification-service
+
+  mail:
+    host: ${SPRING_MAIL_HOST:smtp.gmail.com}
+    port: ${SPRING_MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+server:
+  port: 8082
+
+notification:
+  mail:
+    enabled: ${NOTIFICATION_MAIL_ENABLED:false}
+    from: ${MAIL_FROM:no-reply@bookworm.local}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
